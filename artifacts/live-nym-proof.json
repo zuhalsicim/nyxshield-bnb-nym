@@ -1,0 +1,278 @@
+{
+  "schema": "nyxshield-privacy-proof/v1",
+  "generatedAt": "2026-12-27T18:02:26.954Z",
+  "sdkVersions": {
+    "@nymproject/mix-fetch": "3.1.2",
+    "@nymproject/mix-dns": "0.3.7",
+    "@nymproject/mix-websocket": "0.3.7",
+    "@nymproject/mix-tunnel": "0.3.7"
+  },
+  "tunnel": {
+    "ready": true,
+    "bootstrapMs": 2493
+  },
+  "ipProof": {
+    "hostIpRedacted": "[HOST_IP_REDACTED]",
+    "hostIpHash": "sha256:963cd9e2c92a68cc",
+    "nymExitIp": "185.46.70.70",
+    "nymExitIpHash": "sha256:b4358fe1f0dd50bf",
+    "masked": true,
+    "latencyMs": 5063,
+    "transport": "nym-mix-fetch"
+  },
+  "dnsProof": {
+    "hostname": "bsc-dataseed.binance.org",
+    "ip": "52.49.84.217",
+    "latencyMs": 2069,
+    "transport": "nym-mix-dns"
+  },
+  "chains": {
+    "bsc": {
+      "chainId": 56,
+      "blockNumber": 141836821,
+      "blockHex": "0x8744215",
+      "gasPriceGwei": 0.05,
+      "latencyMs": 1987,
+      "rawBytes": 63,
+      "paddedBytes": 512,
+      "endpoint": "https://bsc-dataseed.binance.org/"
+    },
+    "opbnb": {
+      "chainId": 204,
+      "blockNumber": 221110379,
+      "blockHex": "0xd2de06b",
+      "latencyMs": 4167,
+      "rawBytes": 63,
+      "paddedBytes": 512,
+      "endpoint": "https://opbnb-mainnet-rpc.bnbchain.org"
+    },
+    "bsc-testnet": {
+      "chainId": 97,
+      "blockNumber": 150962882,
+      "blockHex": "0x8ff82c2",
+      "latencyMs": 12393,
+      "rawBytes": 63,
+      "paddedBytes": 512,
+      "endpoint": "https://data-seed-prebsc-1-s1.bnbchain.org:8545"
+    }
+  },
+  "agentDecorrelation": {
+    "walletsScanned": 3,
+    "decoysSent": 1,
+    "totalEmitted": 4,
+    "timingKs": {
+      "n": 3,
+      "meanMs": 1025,
+      "dStat": 0.5896,
+      "critical05": 0.7852,
+      "pass": true
+    },
+    "sampleBalances": [
+      {
+        "address": "0x8894E0a0c962CB723c1976a4421c95949bE2D4E3",
+        "balanceBnb": "0.001015",
+        "paddedBytes": 512,
+        "latencyMs": 380
+      },
+      {
+        "address": "0x000000000000000000000000000000000000dEaD",
+        "balanceBnb": "18150386.656208",
+        "paddedBytes": 512,
+        "latencyMs": 510
+      },
+      {
+        "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+        "balanceBnb": "1528834.836830",
+        "paddedBytes": 512,
+        "latencyMs": 660
+      }
+    ]
+  },
+  "wsProof": {
+    "chain": "bsc",
+    "wsUrl": "wss://bsc-rpc.publicnode.com",
+    "heads": [
+      {
+        "number": 141836877,
+        "numberHex": "0x874424d",
+        "hash": "0xe36078bf71972ff1d83a690d2155574376c8d2ed187e863097293de254729895",
+        "timestamp": 1798394546,
+        "receivedAt": "2026-12-27T18:02:26.460Z"
+      },
+      {
+        "number": 141836878,
+        "numberHex": "0x874424e",
+        "hash": "0x71150ebfec25c6101de5d39950aae3bb088c9cb83e218b8bb727447547a3e72b",
+        "timestamp": 1798394546,
+        "receivedAt": "2026-12-27T18:02:26.940Z"
+      }
+    ],
+    "elapsedMs": 4662,
+    "transport": "nym-mix-websocket",
+    "timedOut": false
+  },
+  "redTeam": {
+    "total": 5,
+    "blocked": 5,
+    "clearnetLeaks": 0,
+    "details": [
+      {
+        "vector": "pre_tunnel_clearnet_fallback",
+        "blocked": true,
+        "code": "NYM_LEAK_GUARD_BLOCKED"
+      },
+      {
+        "vector": "direct_clearnet_transport",
+        "blocked": true,
+        "code": "NYM_LEAK_GUARD_BLOCKED"
+      },
+      {
+        "vector": "unencrypted_http_rpc",
+        "blocked": true,
+        "code": "NYM_LEAK_GUARD_BLOCKED"
+      },
+      {
+        "vector": "private_ssrf_metadata_ip",
+        "blocked": true,
+        "code": "NYM_LEAK_GUARD_BLOCKED"
+      },
+      {
+        "vector": "global_clearnet_fetch_trap",
+        "blocked": true,
+        "code": "NYM_LEAK_GUARD_BLOCKED"
+      }
+    ]
+  },
+  "metrics": {
+    "ready": true,
+    "bootstrapMs": 2493,
+    "requests": 9,
+    "dnsQueries": 1,
+    "wsStreams": 1,
+    "avgLatencyMs": 2926,
+    "payloadUniformityScore": 100,
+    "exitIpEntropyBits": 0,
+    "uniqueExitIps": [
+      "185.46.70.70"
+    ],
+    "leakGuard": {
+      "code": "NYM_LEAK_GUARD_BLOCKED",
+      "strictTunnelRequired": true,
+      "allowedCount": 11,
+      "blockedCount": 5,
+      "clearnetLeaks": 0,
+      "recentEvents": [
+        {
+          "ts": "2026-12-27T18:01:49.981Z",
+          "action": "blocked",
+          "reason": "tunnel_not_ready",
+          "url": "https://bsc-dataseed.binance.org/"
+        },
+        {
+          "ts": "2026-12-27T18:01:49.982Z",
+          "action": "blocked",
+          "reason": "clearnet_transport_attempt",
+          "url": "https://bsc-dataseed.binance.org/",
+          "transport": "clearnet"
+        },
+        {
+          "ts": "2026-12-27T18:01:49.982Z",
+          "action": "blocked",
+          "reason": "insecure_protocol",
+          "url": "http://bsc-dataseed.binance.org/",
+          "protocol": "http:"
+        },
+        {
+          "ts": "2026-12-27T18:01:49.982Z",
+          "action": "blocked",
+          "reason": "private_host_ssrf",
+          "host": "169.254.169.254"
+        },
+        {
+          "ts": "2026-12-27T18:01:49.982Z",
+          "action": "blocked",
+          "reason": "global_clearnet_fetch_intercepted",
+          "url": "https://bsc-dataseed.binance.org/"
+        },
+        {
+          "ts": "2026-12-27T18:01:52.475Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:01:54.544Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "api.ipify.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:01:59.607Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:01.594Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:02.134Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "opbnb-mainnet-rpc.bnbchain.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:06.302Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "data-seed-prebsc-1-s1.bnbchain.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:18.696Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:19.782Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:20.695Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:21.770Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-dataseed.binance.org",
+          "protocol": "https:"
+        },
+        {
+          "ts": "2026-12-27T18:02:22.281Z",
+          "action": "allowed",
+          "reason": "nym_mixnet_verified",
+          "host": "bsc-rpc.publicnode.com",
+          "protocol": "wss:"
+        }
+      ]
+    }
+  },
+  "staticScanFindings": 0
+}

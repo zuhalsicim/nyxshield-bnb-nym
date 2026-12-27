@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' wss: https://validator.nymtech.net https://nymvpn.com https://api.nymtech.net; object-src 'none'; base-uri 'none';" />
+  <title>NyxShield — Fail-Closed Nym Mixnet Privacy Gateway &amp; MCP Server for BNB Chain</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">NS</div>
+      <div>
+        <h1>NYXSHIELD <span class="tag">BNB CHAIN &times; NYM MIXNET</span></h1>
+        <p class="subtitle">Fail-Closed 3-Hop Sphinx Gateway, MCP Server &amp; Metadata-Leak Auditor for Autonomous Agents &amp; Wallets</p>
+      </div>
+    </div>
+    <div class="status-cluster">
+      <span id="tunnelBadge" class="pill pill-amber">Tunnel: Standby (Fail-Closed)</span>
+      <span class="pill pill-emerald">Zero External CDNs &middot; Strict CSP</span>
+      <button id="btnConnectNym" class="btn btn-primary">Connect Real Nym Mixnet</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="metric-card">
+        <div class="metric-label">Nym Smolmix Trifecta</div>
+        <div class="metric-value">Fetch &middot; DNS &middot; WS</div>
+        <div class="metric-sub">@nymproject/mix-fetch 3.1.2 + mix-dns + mix-websocket</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Exit IP Masking</div>
+        <div class="metric-value" id="kpiExitIp">Loading...</div>
+        <div class="metric-sub" id="kpiHostHash">Host IP redacted (SHA-256 hash only)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Payload Uniformity</div>
+        <div class="metric-value" id="kpiUniformity">100 / 100</div>
+        <div class="metric-sub">RFC-8259 512B uniform JSON-RPC buckets</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">LeakGuard Invariant</div>
+        <div class="metric-value emerald" id="kpiLeaks">0 Leaks</div>
+        <div class="metric-sub" id="kpiBlocked">5/5 red-team leak vectors blocked</div>
+      </div>
+    </section>
+
+    <section class="panel topology-panel">
+      <div class="panel-head">
+        <h2>Live 3-Hop Nym Sphinx Mixnet Topology &amp; Anti-Correlation Pipeline</h2>
+        <div class="inline-actions">
+          <span class="mono small muted" id="topologyStatus">Displaying verified live Mainnet receipt &middot; Click Connect to run live in your browser</span>
+        </div>
+      </div>
+      <div class="topology-wrap">
+        <svg id="topologySvg" viewBox="0 0 980 156" role="img" aria-label="NyxShield 3-Hop Sphinx Mixnet Architecture">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+            </marker>
+          </defs>
+          <rect x="8" y="22" width="150" height="106" rx="10" class="node-box node-gold" />
+          <text x="83" y="48" text-anchor="middle" class="node-title">Agent / Wallet</text>
+          <text x="83" y="69" text-anchor="middle" class="node-sub">nyxshield-mcp (7 tools)</text>
+          <text x="83" y="86" text-anchor="middle" class="node-sub">Local RPC :8549</text>
+          <text x="83" y="103" text-anchor="middle" class="node-sub">Zero Private Keys</text>
+
+          <rect x="190" y="22" width="155" height="106" rx="10" class="node-box node-teal" />
+          <text x="267" y="48" text-anchor="middle" class="node-title">LeakGuard + Shaper</text>
+          <text x="267" y="69" text-anchor="middle" class="node-sub">Fail-Closed Trap</text>
+          <text x="267" y="86" text-anchor="middle" class="node-sub">512B Bucket Pad</text>
+          <text x="267" y="103" text-anchor="middle" class="node-sub">Poisson + Decoys</text>
+
+          <rect x="377" y="22" width="218" height="106" rx="10" class="node-box node-emerald" />
+          <text x="486" y="48" text-anchor="middle" class="node-title">Nym 3-Hop Sphinx Mixnet</text>
+          <text x="486" y="69" text-anchor="middle" class="node-sub">L1 Mix &rarr; L2 Mix &rarr; L3 Mix</text>
+          <text x="486" y="86" text-anchor="middle" class="node-sub">smolmix-wasm + SURBs</text>
+          <text x="486" y="103" text-anchor="middle" class="node-sub">Private mixDNS (0 ISP leaks)</text>
+
+          <rect x="627" y="22" width="146" height="106" rx="10" class="node-box node-indigo" />
+          <text x="700" y="48" text-anchor="middle" class="node-title">Nym Exit IPR</text>
+          <text x="700" y="69" text-anchor="middle" class="node-sub" id="svgExitIp">Exit IP Masked</text>
+          <text x="700" y="86" text-anchor="middle" class="node-sub">Uniform Headers</text>
+          <text x="700" y="103" text-anchor="middle" class="node-sub">IP Unlinkable</text>
+
+          <rect x="805" y="22" width="165" height="106" rx="10" class="node-box node-gold" />
+          <text x="887" y="48" text-anchor="middle" class="node-title">BNB Chain RPC/WS</text>
+          <text x="887" y="69" text-anchor="middle" class="node-sub" id="svgBscBlock">BSC Mainnet (56)</text>
+          <text x="887" y="86" text-anchor="middle" class="node-sub" id="svgOpbnbBlock">opBNB (204)</text>
+          <text x="887" y="103" text-anchor="middle" class="node-sub" id="svgTestnetBlock">BSC Testnet (97)</text>
+
+          <line x1="158" y1="75" x2="188" y2="75" class="flow-line" marker-end="url(#arrow)" />
+          <line x1="345" y1="75" x2="375" y2="75" class="flow-line" marker-end="url(#arrow)" />
+          <line x1="595" y1="75" x2="625" y2="75" class="flow-line" marker-end="url(#arrow)" />
+          <line x1="773" y1="75" x2="803" y2="75" class="flow-line" marker-end="url(#arrow)" />
+        </svg>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="proof" role="tab">1. Live Nym &times; BNB Proof</button>
+      <button class="tab" data-tab="agent" role="tab">2. Autonomous Agent MCP &amp; Decorrelator</button>
+      <button class="tab" data-tab="redteam" role="tab">3. LeakGuard Red-Team &amp; SARIF CI Gate</button>
+    </nav>
+
+    <!-- TAB 1: LIVE PROOF -->
+    <section id="tab-proof" class="tab-panel active">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Run Real In-Browser Nym Mixnet Verification</h3>
+            <span class="pill pill-teal">Zero Mocks</span>
+          </div>
+          <p class="muted">
+            Executes real 3-hop Sphinx packets directly from this browser tab using <code>@nymproject/mix-fetch</code>,
+            <code>@nymproject/mix-dns</code>, and <code>@nymproject/mix-websocket</code>. Check your browser DevTools
+            Network tab: zero direct requests ever hit BNB RPCs or third-party CDNs.
+          </p>
+          <div class="btn-row">
+            <button id="btnRunLiveProof" class="btn btn-primary">Run Live Proof (DNS + Exit IP + BSC/opBNB)</button>
+            <button id="btnRunWsStream" class="btn btn-secondary">Stream Live BSC Blocks via MixWebSocket</button>
+          </div>
+          <div class="chain-grid" id="chainCards"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Verified Session Telemetry &amp; Export</h3>
+            <div class="inline-actions">
+              <button id="btnDownloadProof" class="btn btn-ghost">Download privacy-proof.json</button>
+              <button id="btnDownloadSarif" class="btn btn-ghost">Download SARIF 2.1.0</button>
+            </div>
+          </div>
+          <pre id="proofLog" class="terminal"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUTONOMOUS AGENT MCP & DECORRELATOR -->
+    <section id="tab-agent" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Autonomous Agent MCP Tools (<code>nyxshield-mcp</code>)</h3>
+            <span class="pill pill-emerald">7 Nym-Routed Tools</span>
+          </div>
+          <p class="muted">
+            Drop-in Model Context Protocol server for Claude Code, Cursor, Codex, Gemini CLI, and local DeFi agents.
+            Multi-wallet queries are Fisher-Yates shuffled, padded to identical 512B buckets, and spaced with Poisson delays + cover RPCs.
+          </p>
+          <div class="tool-list" id="mcpToolList"></div>
+          <div class="form-group">
+            <label for="walletInput">Multi-Wallet Address Batch (comma-separated 0x addresses)</label>
+            <input id="walletInput" type="text" value="0x8894E0a0c962CB723c1976a4421c95949bE2D4E3, 0x000000000000000000000000000000000000dEaD, 0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c" />
+          </div>
+          <div class="btn-row">
+            <button id="btnRunDecorrelated" class="btn btn-primary">Run Poisson-Decorrelated Scan</button>
+            <button id="btnBuildRevoke" class="btn btn-secondary">Generate Zero-Key EIP-155 Revoke Tx</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Agent Decorrelation &amp; Unsigned Tx Output</h3>
+            <span class="pill pill-amber">Zero Private Key Exposure</span>
+          </div>
+          <pre id="agentOutput" class="terminal"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LEAKGUARD RED-TEAM & SARIF -->
+    <section id="tab-redteam" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Interactive LeakGuard Red-Team Suite</h3>
+            <span class="pill pill-rose">Fail-Closed Enforcement</span>
+          </div>
+          <p class="muted">
+            Click any metadata-leak attack vector below to verify that NyxShield deterministically refuses clearnet
+            fallbacks and throws <code>NYM_LEAK_GUARD_BLOCKED</code>.
+          </p>
+          <div class="redteam-grid">
+            <button class="btn btn-danger-outline" data-attack="pre_tunnel">1. Pre-Tunnel Clearnet Fallback</button>
+            <button class="btn btn-danger-outline" data-attack="clearnet">2. Force Direct Clearnet Transport</button>
+            <button class="btn btn-danger-outline" data-attack="http">3. Downgrade to Unencrypted HTTP</button>
+            <button class="btn btn-danger-outline" data-attack="ssrf">4. Cloud Metadata SSRF (169.254.169.254)</button>
+            <button class="btn btn-danger-outline" data-attack="headers">5. Inject X-Forwarded-For / Cookie / Auth</button>
+            <button class="btn btn-primary" data-attack="all">Run All 5 Red-Team Vectors</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>LeakGuard &amp; SARIF 2.1.0 CI Audit Log</h3>
+            <span class="pill pill-emerald">0 Clearnet Leaks</span>
+          </div>
+          <pre id="redteamLog" class="terminal"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>NyxShield v1.0.0 (MIT) &middot; Built for the BNB Privacy Hackathon (Nym Track) &middot; Zuhal Karadavut</span>
+    <a href="https://github.com/zuhalsicim/nyxshield-bnb-nym" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

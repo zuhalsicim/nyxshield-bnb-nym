@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "NyxShield Metadata-Leak Auditor",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/zuhalsicim/nyxshield-bnb-nym",
+          "rules": [
+            {
+              "id": "NYX001",
+              "name": "NymExitIpMasked",
+              "shortDescription": {
+                "text": "Nym Mixnet exit IP must differ from direct host IP hash."
+              }
+            },
+            {
+              "id": "NYX002",
+              "name": "PrivateMixDnsResolution",
+              "shortDescription": {
+                "text": "BNB RPC hostname must resolve through @nymproject/mix-dns without clearnet DNS leak."
+              }
+            },
+            {
+              "id": "NYX003",
+              "name": "LeakGuardFailClosed",
+              "shortDescription": {
+                "text": "Fail-closed LeakGuard must block all clearnet fallback, HTTP, SSRF, and raw fetch probes."
+              }
+            },
+            {
+              "id": "NYX004",
+              "name": "RpcPayloadUniformity",
+              "shortDescription": {
+                "text": "Shaped JSON-RPC payloads must hit >= 95% bucket size uniformity."
+              }
+            },
+            {
+              "id": "NYX101",
+              "name": "ClearnetBnbFetchLeak",
+              "shortDescription": {
+                "text": "Direct clearnet fetch() call to BNB Chain RPC detected."
+              }
+            },
+            {
+              "id": "NYX102",
+              "name": "ClearnetBnbWebSocketLeak",
+              "shortDescription": {
+                "text": "Direct clearnet WebSocket connection to BNB Chain node detected."
+              }
+            },
+            {
+              "id": "NYX103",
+              "name": "UnproxiedEthersProvider",
+              "shortDescription": {
+                "text": "Ethers JsonRpcProvider bypasses Nym mixGetUrl or NyxShield proxy."
+              }
+            }
+          ]
+        }
+      },
+      "results": []
+    }
+  ]
+}

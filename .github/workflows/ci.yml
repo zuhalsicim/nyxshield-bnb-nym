@@ -1,0 +1,29 @@
+name: NyxShield CI & Metadata-Leak Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run unit & integration test suite
+        run: npm test
+      - name: Run NyxShield static clearnet BNB RPC leak audit (SARIF 2.1.0)
+        run: node src/cli.mjs audit src
+      - name: Build zero-CDN browser workbench
+        run: npm run web:build
+      - name: Upload SARIF 2.1.0 audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nyxshield-sarif
+          path: artifacts/nyxshield-static-audit.sarif

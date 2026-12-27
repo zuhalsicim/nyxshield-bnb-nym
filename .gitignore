@@ -1,0 +1,9 @@
+node_modules/
+web/dist/
+dist/
+*.log
+.DS_Store
+smoke_nym.mjs
+docs/frames/
+docs/voice_*.mp3
+docs/voice_*.wav

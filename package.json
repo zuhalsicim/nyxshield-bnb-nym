@@ -1,0 +1,38 @@
+{
+  "name": "nyxshield-bnb-nym",
+  "version": "1.0.0",
+  "description": "Fail-closed Nym Mixnet privacy gateway, MCP server, and metadata-leak auditor for autonomous BNB Chain agents and wallets.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Zuhal Karadavut <sicimzuhal@gmail.com>",
+  "homepage": "https://zuhalsicim.github.io/nyxshield-bnb-nym/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zuhalsicim/nyxshield-bnb-nym.git"
+  },
+  "bin": {
+    "nyxshield": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/nyxshield.test.mjs",
+    "proxy": "node src/cli.mjs proxy",
+    "mcp": "node src/cli.mjs mcp",
+    "proof": "node src/cli.mjs proof",
+    "audit": "node src/cli.mjs audit",
+    "ws": "node src/cli.mjs ws-watch",
+    "web:dev": "vite web",
+    "web:build": "vite build web",
+    "web:preview": "vite preview web"
+  },
+  "dependencies": {
+    "@nymproject/mix-dns": "^0.3.7",
+    "@nymproject/mix-fetch": "^3.1.2",
+    "@nymproject/mix-websocket": "^0.3.7"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
